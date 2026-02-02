@@ -11,15 +11,26 @@ If you are a first-time user and need to set up C/C++ on Windows, this is the gu
    ```
 4. Press `Enter` to install all members of the group.
 
-## Step 2: Add MinGW to your System Path
+## Step 2: Add MinGW to your Path
 Windows won't know where `gcc` or `g++` is until you tell it.
 
 1. Find your `bin` folder. It is usually at: `C:\msys64\mingw64\bin`
-2. Open **PowerShell as Administrator** and run this command:
+2. Open **PowerShell** and run the command for your preferred scope:
+
+   **Option A: For your Windows User only (Recommended)**  
+   This adds the path only for your account. You usually don't need Admin for this.
+   ```powershell
+   $newPath = "C:\msys64\mingw64\bin"
+   [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$newPath", "User")
+   ```
+
+   **Option B: For the whole Machine (All Users)**  
+   This adds the path for every user on the PC. You **must** run PowerShell as **Administrator**.
    ```powershell
    $newPath = "C:\msys64\mingw64\bin"
    [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "Machine") + ";$newPath", "Machine")
    ```
+
 3. **Restart your computer** or at least restart VS Code.
 
 ## Step 3: Verify Installation
